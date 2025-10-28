@@ -12,6 +12,16 @@ namespace WebApplication4.Context
         public DbSet<Student> Students { get; set; }
         public DbSet<Department> Departments { get; set; }
 
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Student>()
+                .HasOne(s => s.Department)
+                .WithMany(d => d.Students)
+                .HasForeignKey(s => s.DepartmentId)
+                .OnDelete(DeleteBehavior.Restrict);
+        }
+
     }
 }
  

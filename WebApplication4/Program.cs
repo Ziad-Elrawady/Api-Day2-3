@@ -16,6 +16,15 @@ namespace WebApplication4
             builder.Services.AddDbContext<StudentContext>();
 
             builder.Services.AddControllers();
+
+            builder.Services.AddCors(p1 =>
+            {
+                p1.AddPolicy("Mypolice", option =>
+                {
+                    option.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod();
+                });
+
+            });
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
             builder.Services.AddSwaggerGen();
@@ -38,7 +47,7 @@ namespace WebApplication4
             app.UseHttpsRedirection();
             app.UseAuthentication();
             app.UseAuthorization();
-
+            app.UseCors("Mypolice");
             app.MapControllers();
 
             app.Run();

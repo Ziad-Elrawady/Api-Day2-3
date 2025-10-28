@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <h2>Department List</h2>
+    <button id="loadBtn">Load Departments</button>
+    <ul id="deptList"></ul>
+
+    <script>
+        const apiUrl = "http://localhost:5299/api/Department";
+
+        $("#loadBtn").click(function () {
+            $.ajax({
+                url: apiUrl,
+                method: "GET",
+                success: function (data) {
+                    $("#deptList").empty();
+                    data.forEach(function (dept) {
+                        $("#deptList").append(`
+                  <li>
+                    <strong>${dept.Name}</strong> —
+                    Manager: ${dept.Maneger} —
+                    Location: ${dept.location}
+                  </li>
+                `);
+                    });
+                },
+                error: function (err) {
+                    console.error("Error:", err);
+                    alert("Failed to load departments. Check if your API is running and CORS is enabled.");
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

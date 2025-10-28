@@ -1,8 +1,9 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Reflection.Metadata;
 
 namespace WebApplication4.Models
-{ 
+{
     public class Student
     {
         [Key]
@@ -22,9 +23,13 @@ namespace WebApplication4.Models
         public string? Image { get; set; }
 
         [RegularExpression("[MFmf]", ErrorMessage = "Gender must be M or F only.")]
-        public char Gender { get; set; }
+        public string? Gender { get; set; }
 
-        public Department? Department { get; set; }
+        public int? DepartmentId { get; set; }
+
+        [ForeignKey("DepartmentId")]
+        public virtual Department? Department { get; set; }
+
 
     }
 }
